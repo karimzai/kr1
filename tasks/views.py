@@ -1,9 +1,15 @@
 from django.shortcuts import render
 import os
 
-line_6 = None
+lines = []
+line_numbers = [6, 436, 452]
 with open("karimzai.txt") as f:
-  line_6 = f.readlines()[5]
+  file_lines = f.readlines()
+  for line_number in line_numbers:
+    if line_number < len(file_lines):
+      lines.append(file_lines[line_number].strip())
+    else:
+      lines.append(f"Line {line_number} does not exist.")
 
 
 # Create your views here.
@@ -11,5 +17,5 @@ def index(request):
   firebase_api_key = os.environ["FIREBASE_API_KEY"]
   return render(request, "index.html", {
       'api_key': firebase_api_key,
-      'line_6': line_6
+      'lines': lines
   })
